@@ -1195,7 +1195,8 @@
       }
       #preview-panel.open { transform: translateY(0); }
 
-      #work, #about, #blog, #contact { padding: 72px 24px; }
+      #work, #about, #blog, #contact, #contact-home { padding: 72px 24px; }
+      #contact-home > div { grid-template-columns: 1fr !important; gap: 48px !important; }
       .about-grid { grid-template-columns: 1fr; gap: 48px; }
       .about-header { flex-direction: column; }
       .about-header-photo { width: 100%; height: 240px; }
@@ -1215,11 +1216,11 @@
 <nav id="main-nav" class="on-entrance">
   <a class="nav-logo" href="#entrance" onclick="navigate('entrance'); return false;">Rebecca Llopis</a>
   <ul class="nav-links">
-    <li><a href="#gallery" onclick="navigate('gallery'); return false;">Gallery</a></li>
-    <li><a href="#work" onclick="navigate('work'); return false;">Work</a></li>
-    <li><a href="#about" onclick="navigate('about'); return false;">About</a></li>
-    <li><a href="#blog" onclick="navigate('blog'); return false;">Essays</a></li>
-    <li><a href="#contact" onclick="navigate('contact'); return false;">Contact</a></li>
+    <li><a href="#home"    onclick="showPage('home');    return false;" data-page="home">Home</a></li>
+    <li><a href="#work"    onclick="showPage('work');    return false;" data-page="work">Work</a></li>
+    <li><a href="#about"   onclick="showPage('about');   return false;" data-page="about">About</a></li>
+    <li><a href="#essays"  onclick="showPage('essays');  return false;" data-page="essays">Essays</a></li>
+    <li><a href="#contact" onclick="goContact(); return false;" data-page="contact">Contact</a></li>
   </ul>
   <button class="nav-burger" id="nav-burger" aria-label="Open menu" onclick="openMenu()">
     <span></span><span></span><span></span>
@@ -1229,13 +1230,14 @@
 <!-- Mobile menu -->
 <div id="mobile-menu">
   <button class="menu-close" onclick="closeMenu()">×</button>
-  <a href="#gallery"  onclick="closeMenu(); navigate('gallery');">Gallery</a>
-  <a href="#work"     onclick="closeMenu(); navigate('work');">Work</a>
-  <a href="#about"    onclick="closeMenu(); navigate('about');">About</a>
-  <a href="#blog"     onclick="closeMenu(); navigate('blog');">Essays</a>
-  <a href="#contact"  onclick="closeMenu(); navigate('contact');">Contact</a>
+  <a href="#home"    onclick="closeMenu(); showPage('home');">Home</a>
+  <a href="#work"    onclick="closeMenu(); showPage('work');">Work</a>
+  <a href="#about"   onclick="closeMenu(); showPage('about');">About</a>
+  <a href="#essays"  onclick="closeMenu(); showPage('essays');">Essays</a>
+  <a href="#contact" onclick="closeMenu(); goContact();">Contact</a>
 </div>
 
+<div id="home-sections">
 <!-- ═══════════════════════════════════════ ENTRANCE ═══════════════════════════════════════ -->
 <section id="entrance">
   <div class="entrance-content">
@@ -1248,7 +1250,7 @@
     </p>
     <div class="entrance-actions">
       <button class="btn-enter" onclick="enterGallery()">Enter the gallery</button>
-      <a class="btn-work" href="#work" onclick="navigate('work'); return false;">View selected work</a>
+      <a class="btn-work" href="#work" onclick="showPage('work'); return false;">View selected work</a>
     </div>
   </div>
   <div class="entrance-arch">
@@ -1386,7 +1388,50 @@
   transition:opacity 0.3s;
 "></div>
 
+<!-- contact on home page -->
+<section id="contact-home" style="background:var(--charcoal); padding:80px 48px;">
+  <p class="section-eyebrow" style="color:rgba(247,244,238,0.4);">Contact</p>
+  <h2 style="font-family:var(--serif);font-size:clamp(32px,4vw,52px);font-weight:300;color:var(--ivory);letter-spacing:0.02em;margin-bottom:48px;">Get in touch</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:900px;">
+    <div>
+      <a class="contact-channel" href="mailto:rebeccaterezallopis@gmail.com">
+        <span class="contact-channel-label">Email</span>rebeccaterezallopis@gmail.com
+      </a>
+      <a class="contact-channel" href="tel:+12135074264">
+        <span class="contact-channel-label">Phone</span>+1 (213) 507-4264
+      </a>
+      <a class="contact-channel" href="https://www.instagram.com/rebecca.llopis/" target="_blank" rel="noopener">
+        <span class="contact-channel-label">Instagram</span>@rebecca.llopis
+      </a>
+      <a class="contact-channel" href="https://www.linkedin.com/in/rebecca-llopis/" target="_blank" rel="noopener">
+        <span class="contact-channel-label">LinkedIn</span>rebecca-llopis
+      </a>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="submitForm(event)">
+        <div class="form-group">
+          <label class="form-label" for="hcf-name">Name</label>
+          <input class="form-input" type="text" id="hcf-name" placeholder="Jane Smith" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="hcf-email">Email</label>
+          <input class="form-input" type="email" id="hcf-email" placeholder="jane@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="hcf-message">Message</label>
+          <textarea class="form-textarea" id="hcf-message" placeholder="Tell me about your project…" required></textarea>
+        </div>
+        <button class="form-submit" type="submit">Send &nbsp;→</button>
+        <p class="form-success" id="hform-success">Thank you — I'll be in touch soon.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════════════════════════════════ WORK ═══════════════════════════════════════ -->
+</div><!-- /home-sections -->
+
+<div id="page-work" class="spa-page" style="display:none;">
 <section id="work">
   <p class="section-eyebrow">Selected Work</p>
   <h2 class="section-title">Projects</h2>
@@ -1537,7 +1582,10 @@
   </div>
 </section>
 
+</div><!-- /page-work -->
+
 <!-- ═══════════════════════════════════════ ABOUT ═══════════════════════════════════════ -->
+<div id="page-about" class="spa-page" style="display:none;">
 <section id="about">
   <div class="about-header">
     <div class="about-header-text">
@@ -1605,7 +1653,10 @@
   </div>
 </section>
 
+</div><!-- /page-about -->
+
 <!-- ═══════════════════════════════════════ ESSAYS ═══════════════════════════════════════ -->
+<div id="page-essays" class="spa-page" style="display:none;">
 <section id="blog">
   <p class="section-eyebrow">Writing</p>
   <h2 class="section-title">Essays</h2>
@@ -1637,7 +1688,10 @@
   </div>
 </section>
 
+</div><!-- /page-essays -->
+
 <!-- ═══════════════════════════════════════ CONTACT ═══════════════════════════════════════ -->
+<div id="page-contact" class="spa-page" style="display:none;">
 <section id="contact">
   <p class="section-eyebrow">Contact</p>
   <h2 class="section-title" style="color:var(--ivory);">Get in touch</h2>
@@ -1684,6 +1738,8 @@
     </div>
   </div>
 </section>
+
+</div><!-- /page-contact -->
 
 <!-- ═══════════════════════════════════════ FOOTER ═══════════════════════════════════════ -->
 <footer>
@@ -1845,7 +1901,7 @@ function openPreview(id) {
   if (p.link) links += `<a class="preview-link" href="${p.link}" target="_blank">${p.linkLabel || 'View'} →</a>`;
   if (p.youtube) links += `<button class="preview-link" onclick="closePreview(); openProjectModal('${id}')">Watch film →</button>`;
   if (p.video) links += `<button class="preview-link" onclick="closePreview(); openProjectModal('${id}')">Watch →</button>`;
-  links += `<button class="preview-link" onclick="closePreview(); navigate('work')">View all projects →</button>`;
+  links += `<button class="preview-link" onclick="closePreview(); showPage('work')">View all projects →</button>`;
   body.innerHTML = `
     <p class="preview-cat">${p.cat}</p>
     <h2 class="preview-title">${p.title}</h2>
@@ -2063,13 +2119,15 @@ function enterGallery() {
 
 // ── Nav state ──────────────────────────────────────────────
 function updateNav() {
+  // Only run dynamic nav tinting on the home page
+  if (document.getElementById('home-sections').style.display === 'none') return;
   const nav = document.getElementById('main-nav');
   const entrance = document.getElementById('entrance');
   const gallery = document.getElementById('gallery');
-  const work = document.getElementById('work');
   const entranceBottom = entrance.getBoundingClientRect().bottom;
   const galleryBottom = gallery.getBoundingClientRect().bottom;
-  const workTop = work.getBoundingClientRect().top;
+  const contactHome = document.getElementById('contact-home');
+  const contactTop = contactHome ? contactHome.getBoundingClientRect().top : 9999;
   if (entranceBottom > 64) {
     nav.className = 'on-entrance';
   } else if (galleryBottom > 64) {
@@ -2081,11 +2139,56 @@ function updateNav() {
 window.addEventListener('scroll', updateNav, { passive: true });
 updateNav();
 
-// ── Navigate ──────────────────────────────────────────────
+// ── Page switching (SPA) ──────────────────────────────────────────────
+const HOME_PAGES = ['entrance', 'gallery', 'contact-home']; // ids on the home view
+const SPA_PAGES = ['work', 'about', 'essays', 'contact'];
+
+function showPage(name) {
+  // Hide all spa pages
+  SPA_PAGES.forEach(p => {
+    const el = document.getElementById('page-' + p);
+    if (el) el.style.display = 'none';
+  });
+  // Hide / show home sections
+  const homeEl = document.getElementById('home-sections');
+  const footer = document.querySelector('footer');
+
+  if (name === 'home') {
+    homeEl.style.display = '';
+    footer.style.display = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    updateNav();
+  } else {
+    homeEl.style.display = 'none';
+    const pageEl = document.getElementById('page-' + name);
+    if (pageEl) {
+      pageEl.style.display = '';
+      footer.style.display = '';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    // Nav always shows as on-light on sub-pages
+    document.getElementById('main-nav').className = 'on-light';
+  }
+
+  // Update active nav link
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a => {
+    a.style.borderBottom = a.dataset.page === name ? '1px solid currentColor' : '';
+  });
+
+  history.pushState(null, '', '#' + name);
+}
+
+// ── Navigate (legacy, used by some internal buttons) ──────────────────────────────────────────────
 function navigate(id) {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth' });
-  history.pushState(null, '', '#' + id);
+  if (['work','about','essays','contact'].includes(id)) {
+    showPage(id);
+  } else {
+    showPage('home');
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 50);
+  }
 }
 
 // ── Mobile menu ──────────────────────────────────────────────
@@ -2158,12 +2261,26 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 initPano('room1');
 initPano('room2');
 
+// ── goContact ──────────────────────────────────────────────
+function goContact() {
+  showPage('home');
+  setTimeout(() => {
+    const c = document.getElementById('contact-home');
+    if (c) c.scrollIntoView({ behavior: 'smooth' });
+  }, 50);
+  history.pushState(null, '', '#contact');
+}
+
 // ── Hash on load ──────────────────────────────────────────────
 window.addEventListener('DOMContentLoaded', () => {
   const hash = window.location.hash.replace('#', '');
-  if (hash) {
-    const el = document.getElementById(hash);
-    if (el) setTimeout(() => el.scrollIntoView(), 100);
+  const spas = ['work', 'about', 'essays'];
+  if (spas.includes(hash)) {
+    showPage(hash);
+  } else if (hash === 'contact') {
+    goContact();
+  } else {
+    showPage('home');
   }
 });
 </script>
