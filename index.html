@@ -758,6 +758,50 @@
     }
     .photoshoot-item:hover .photoshoot-overlay { opacity: 1; }
 
+    /* ── Food for the Soul Carousel ───────────── */
+    .fots-carousel-wrap {
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+    }
+    .fots-carousel-wrap:active { cursor: grabbing; }
+    .fots-track {
+      display: flex;
+      gap: 8px;
+      transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+      will-change: transform;
+    }
+    .fots-slide {
+      flex: 0 0 calc(25% - 6px);
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--ivory-mid);
+      cursor: pointer;
+    }
+    .fots-slide img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+      pointer-events: none;
+    }
+    .fots-slide:hover img { transform: scale(1.04); }
+    .fots-nav { display: flex; gap: 8px; }
+    .fots-btn {
+      width: 36px; height: 36px;
+      border: 1px solid var(--charcoal);
+      background: transparent;
+      color: var(--charcoal);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+    .fots-btn:hover { background: var(--charcoal); color: var(--ivory); }
+    @media (max-width: 768px) {
+      .fots-slide { flex: 0 0 calc(50% - 4px); }
+    }
+
     /* ── ABOUT ──────────────────────────────────── */
     #about {
       background: var(--ivory-mid);
@@ -1562,13 +1606,20 @@
     </div>
   </div>
 
-  <!-- Food for the Soul Gallery -->
+  <!-- Food for the Soul Carousel -->
   <div class="photoshoot-section" style="margin-top:64px;">
-    <div style="margin-bottom:28px;">
-      <p class="section-eyebrow" style="margin-bottom:4px;">Food for the Soul</p>
-      <p style="font-size:13px; color:var(--muted);">Personal photography</p>
+    <div style="margin-bottom:28px; display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <p class="section-eyebrow" style="margin-bottom:4px;">Food for the Soul</p>
+        <p style="font-size:13px; color:var(--muted);">Personal photography</p>
+      </div>
+      <div class="fots-nav">
+        <button class="fots-btn" id="fots-prev" aria-label="Previous">&#8592;</button>
+        <button class="fots-btn" id="fots-next" aria-label="Next">&#8594;</button>
+      </div>
     </div>
-    <div class="photoshoot-grid" id="gallery-grid">
+    <div class="fots-carousel-wrap">
+      <div class="fots-track" id="fots-track"></div>
     </div>
   </div>
 </section>
@@ -2223,16 +2274,47 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// ── Gallery (Food for the Soul) ──────────────────────────────────────────────
-(function buildGallery() {
-  const grid = document.getElementById('gallery-grid');
-  for (let i = 1; i <= 26; i++) {
-    const item = document.createElement('div');
-    item.className = 'photoshoot-item';
-    item.innerHTML = `<img src="images/gallery/${String(i).padStart(2,'0')}.jpg" alt="Food for the Soul ${i}" loading="lazy" />
-      <div class="photoshoot-overlay"><span>↗</span></div>`;
-    grid.appendChild(item);
+// ── Food for the Soul Carousel ───────────────────────────────────────────────
+(function buildFotsCarousel() {
+  const track = document.getElementById('fots-track');
+  const total = 26;
+  for (let i = 1; i <= total; i++) {
+    const slide = document.createElement('div');
+    slide.className = 'fots-slide';
+    slide.innerHTML = `<img src="images/gallery/${String(i).padStart(2,'0')}.jpg" alt="Food for the Soul ${i}" loading="lazy" />`;
+    track.appendChild(slide);
   }
+
+  let idx = 0;
+  const visibleCount = () => window.innerWidth <= 768 ? 2 : 4;
+  const maxIdx = () => total - visibleCount();
+
+  function goTo(n) {
+    idx = Math.max(0, Math.min(n, maxIdx()));
+    const slideW = track.children[0].getBoundingClientRect().width + 8;
+    track.style.transform = `translateX(-${idx * slideW}px)`;
+  }
+
+  document.getElementById('fots-prev').addEventListener('click', () => goTo(idx - visibleCount()));
+  document.getElementById('fots-next').addEventListener('click', () => goTo(idx + visibleCount()));
+
+  // Drag / swipe
+  let startX = 0, dragging = false;
+  track.addEventListener('mousedown', e => { startX = e.clientX; dragging = true; });
+  track.addEventListener('mousemove', e => { if (!dragging) return; e.preventDefault(); });
+  track.addEventListener('mouseup', e => {
+    if (!dragging) return; dragging = false;
+    const diff = startX - e.clientX;
+    if (Math.abs(diff) > 40) goTo(diff > 0 ? idx + 1 : idx - 1);
+  });
+  track.addEventListener('mouseleave', () => { dragging = false; });
+  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) goTo(diff > 0 ? idx + 1 : idx - 1);
+  });
+
+  window.addEventListener('resize', () => goTo(idx));
 })();
 
 // ── Contact form ──────────────────────────────────────────────
