@@ -817,15 +817,15 @@
     .fots-nav { display: flex; gap: 8px; }
     .fots-btn {
       width: 36px; height: 36px;
-      border: 1px solid var(--charcoal);
+      border: 1px solid rgba(220,240,235,0.5);
       background: transparent;
-      color: var(--charcoal);
+      color: rgba(220,240,235,0.8);
       font-size: 16px;
       cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       transition: background 0.2s, color 0.2s;
     }
-    .fots-btn:hover { background: var(--charcoal); color: var(--ivory); }
+    .fots-btn:hover { background: rgba(220,240,235,0.15); color: #fff; }
     @media (max-width: 768px) {
       .fots-slide { flex: 0 0 calc(50% - 4px); }
     }
@@ -836,11 +836,15 @@
       padding: 100px 48px;
     }
     .about-simple {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       padding-top: 80px;
       padding-bottom: 80px;
+      background:
+        linear-gradient(rgba(10,30,25,0.52), rgba(10,30,25,0.52)),
+        url('images/misc/water-ripple.webp') center center / cover no-repeat;
     }
     .about-simple-inner {
       max-width: 680px;
@@ -850,12 +854,12 @@
     .about-simple-inner p {
       font-size: 18px;
       line-height: 1.9;
-      color: var(--charcoal-mid);
+      color: rgba(240,248,245,0.88);
       margin-bottom: 24px;
       letter-spacing: 0.01em;
     }
     .about-simple-inner p:last-of-type { margin-bottom: 0; }
-    .about-simple-inner strong { color: var(--charcoal); font-weight: 500; }
+    .about-simple-inner strong { color: #e8f5ef; font-weight: 500; }
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1764,16 +1768,16 @@
       I'm currently seeking deeper exposure on the <strong>business and production side of film</strong>,
       connecting artists across industries and developing projects that demand to be told.
     </p>
-    <a class="resume-btn" style="margin-top:40px; display:inline-block;" href="resume/rebecca-llopis-resume.pdf" target="_blank">↓ &nbsp; Download Resume</a>
+    <a class="resume-btn" style="margin-top:40px; display:inline-block; border-color:rgba(240,248,245,0.6); color:#e8f5ef;" href="resume/rebecca-llopis-resume.pdf" target="_blank">↓ &nbsp; Download Resume</a>
   </div>
 </section>
 
 <!-- Food for the Soul Carousel -->
-<section style="background:var(--ivory-mid); padding:64px 48px 80px;">
+<section style="background: linear-gradient(rgba(10,30,25,0.6), rgba(10,30,25,0.6)), url('images/misc/water-ripple.webp') center bottom / cover no-repeat; padding:64px 48px 80px;">
   <div style="margin-bottom:28px; display:flex; align-items:center; justify-content:space-between;">
     <div>
-      <p class="section-eyebrow" style="margin-bottom:4px;">Food for the Soul</p>
-      <p style="font-size:13px; color:var(--muted);">Personal photography</p>
+      <p class="section-eyebrow" style="margin-bottom:4px; color:rgba(220,240,235,0.6);">Food for the Soul</p>
+      <p style="font-size:13px; color:rgba(220,240,235,0.5);">Personal photography</p>
     </div>
     <div class="fots-nav">
       <button class="fots-btn" id="fots-prev" aria-label="Previous">&#8592;</button>
