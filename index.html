@@ -1267,12 +1267,10 @@
 
 <!-- ═══════════════════════════════════════ NAV ═══════════════════════════════════════ -->
 <nav id="main-nav" class="on-entrance">
-  <a class="nav-logo" href="#entrance" onclick="navigate('entrance'); return false;">Rebecca Llopis</a>
+  <a class="nav-logo" href="#entrance" onclick="showPage('home'); return false;">Rebecca Llopis</a>
   <ul class="nav-links">
-    <li><a href="#home"    onclick="showPage('home');    return false;" data-page="home">Home</a></li>
-    <li><a href="#work"    onclick="showPage('work');    return false;" data-page="work">Work</a></li>
     <li><a href="#about"   onclick="showPage('about');   return false;" data-page="about">About</a></li>
-    <li><a href="#essays"  onclick="showPage('essays');  return false;" data-page="essays">Essays</a></li>
+    <li><a href="#work"    onclick="showPage('work');    return false;" data-page="work">Work</a></li>
     <li><a href="#contact" onclick="goContact(); return false;" data-page="contact">Contact</a></li>
   </ul>
   <button class="nav-burger" id="nav-burger" aria-label="Open menu" onclick="openMenu()">
@@ -1283,10 +1281,8 @@
 <!-- Mobile menu -->
 <div id="mobile-menu">
   <button class="menu-close" onclick="closeMenu()">×</button>
-  <a href="#home"    onclick="closeMenu(); showPage('home');">Home</a>
-  <a href="#work"    onclick="closeMenu(); showPage('work');">Work</a>
   <a href="#about"   onclick="closeMenu(); showPage('about');">About</a>
-  <a href="#essays"  onclick="closeMenu(); showPage('essays');">Essays</a>
+  <a href="#work"    onclick="closeMenu(); showPage('work');">Work</a>
   <a href="#contact" onclick="closeMenu(); goContact();">Contact</a>
 </div>
 
@@ -1644,39 +1640,8 @@
   </div>
 </section>
 
-</div><!-- /page-work -->
-
-<!-- ═══════════════════════════════════════ ABOUT ═══════════════════════════════════════ -->
-<div id="page-about" class="spa-page" style="display:none;">
-<section id="about" class="about-simple">
-  <div class="about-simple-inner">
-    <p>
-      Born in <strong>Geneva</strong>, raised between <strong>Cannes</strong> and <strong>London</strong>,
-      and now based in Los Angeles — where I'm pursuing an undergraduate degree at USC.
-    </p>
-    <p>
-      I am an actor at heart, a creative thinker, entrepreneur, and innovator. My work sits at the intersection
-      of performance, production, and philosophy — driven by a belief that the most powerful stories are those
-      brave enough to explore the unpredictable, multifaceted nature of being human.
-    </p>
-    <p>
-      From directing theatre productions in London to producing short films at USC's School of Cinematic Arts,
-      to writing and photographing in my own time — I move fluidly across disciplines because I believe the
-      best work emerges from artists who refuse to be contained by a single form.
-    </p>
-    <p>
-      I'm currently seeking deeper exposure on the <strong>business and production side of film</strong>,
-      connecting artists across industries and developing projects that demand to be told.
-    </p>
-    <a class="resume-btn" style="margin-top:40px; display:inline-block;" href="resume/rebecca-llopis-resume.pdf" target="_blank">↓ &nbsp; Download Resume</a>
-  </div>
-</section>
-
-</div><!-- /page-about -->
-
-<!-- ═══════════════════════════════════════ ESSAYS ═══════════════════════════════════════ -->
-<div id="page-essays" class="spa-page" style="display:none;">
-<section id="blog">
+<!-- Essays (Substack) within Work -->
+<section id="blog" style="padding-top:0;">
   <p class="section-eyebrow">Writing</p>
   <h2 class="section-title">Essays</h2>
   <p style="font-size:14px; line-height:1.75; color:var(--charcoal-mid); max-width:560px; margin-bottom:48px;">
@@ -1707,7 +1672,35 @@
   </div>
 </section>
 
-</div><!-- /page-essays -->
+</div><!-- /page-work -->
+
+<!-- ═══════════════════════════════════════ ABOUT ═══════════════════════════════════════ -->
+<div id="page-about" class="spa-page" style="display:none;">
+<section id="about" class="about-simple">
+  <div class="about-simple-inner">
+    <p>
+      Born in <strong>Geneva</strong>, raised between <strong>Cannes</strong> and <strong>London</strong>,
+      and now based in Los Angeles — where I'm pursuing an undergraduate degree at USC.
+    </p>
+    <p>
+      I am an actor at heart, a creative thinker, entrepreneur, and innovator. My work sits at the intersection
+      of performance, production, and philosophy — driven by a belief that the most powerful stories are those
+      brave enough to explore the unpredictable, multifaceted nature of being human.
+    </p>
+    <p>
+      From directing theatre productions in London to producing short films at USC's School of Cinematic Arts,
+      to writing and photographing in my own time — I move fluidly across disciplines because I believe the
+      best work emerges from artists who refuse to be contained by a single form.
+    </p>
+    <p>
+      I'm currently seeking deeper exposure on the <strong>business and production side of film</strong>,
+      connecting artists across industries and developing projects that demand to be told.
+    </p>
+    <a class="resume-btn" style="margin-top:40px; display:inline-block;" href="resume/rebecca-llopis-resume.pdf" target="_blank">↓ &nbsp; Download Resume</a>
+  </div>
+</section>
+
+</div><!-- /page-about -->
 
 <!-- ═══════════════════════════════════════ CONTACT ═══════════════════════════════════════ -->
 <div id="page-contact" class="spa-page" style="display:none;">
@@ -2160,7 +2153,7 @@ updateNav();
 
 // ── Page switching (SPA) ──────────────────────────────────────────────
 const HOME_PAGES = ['entrance', 'gallery', 'contact-home']; // ids on the home view
-const SPA_PAGES = ['work', 'about', 'essays', 'contact'];
+const SPA_PAGES = ['work', 'about', 'contact'];
 
 function showPage(name) {
   // Hide all spa pages
@@ -2199,7 +2192,7 @@ function showPage(name) {
 
 // ── Navigate (legacy, used by some internal buttons) ──────────────────────────────────────────────
 function navigate(id) {
-  if (['work','about','essays','contact'].includes(id)) {
+  if (['work','about','contact'].includes(id)) {
     showPage(id);
   } else {
     showPage('home');
@@ -2324,7 +2317,7 @@ function goContact() {
 // ── Hash on load ──────────────────────────────────────────────
 window.addEventListener('DOMContentLoaded', () => {
   const hash = window.location.hash.replace('#', '');
-  const spas = ['work', 'about', 'essays'];
+  const spas = ['work', 'about'];
   if (spas.includes(hash)) {
     showPage(hash);
   } else if (hash === 'contact') {
