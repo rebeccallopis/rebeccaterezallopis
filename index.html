@@ -807,6 +807,26 @@
       background: var(--ivory-mid);
       padding: 100px 48px;
     }
+    .about-simple {
+      min-height: calc(100vh - var(--nav-h));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-simple-inner {
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+    }
+    .about-simple-inner p {
+      font-size: 18px;
+      line-height: 1.9;
+      color: var(--charcoal-mid);
+      margin-bottom: 24px;
+      letter-spacing: 0.01em;
+    }
+    .about-simple-inner p:last-of-type { margin-bottom: 0; }
+    .about-simple-inner strong { color: var(--charcoal); font-weight: 500; }
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1230,9 +1250,9 @@
 
       #work, #about, #blog, #contact, #contact-home { padding: 72px 24px; }
       #contact-home > div { grid-template-columns: 1fr !important; gap: 48px !important; }
+      .about-simple-inner { padding: 0 8px; }
+      .about-simple-inner p { font-size: 16px; }
       .about-grid { grid-template-columns: 1fr; gap: 48px; }
-      .about-header { flex-direction: column; }
-      .about-header-photo { width: 100%; height: 240px; }
       .contact-grid { grid-template-columns: 1fr; gap: 48px; }
       .contact-header { flex-direction: column; }
       .contact-header-photo { width: 100%; height: 220px; }
@@ -1628,70 +1648,27 @@
 
 <!-- ═══════════════════════════════════════ ABOUT ═══════════════════════════════════════ -->
 <div id="page-about" class="spa-page" style="display:none;">
-<section id="about">
-  <div class="about-header">
-    <div class="about-header-text">
-      <p class="section-eyebrow">About</p>
-      <h2 class="section-title" style="margin-bottom:0;">Rebecca Llopis</h2>
-    </div>
-    <img class="about-header-photo" src="images/about-portrait.jpg" alt="Rebecca Llopis" />
-  </div>
-  <div class="about-grid">
-    <div class="about-bio">
-      <p>
-        Born in <strong>Geneva</strong>, raised between <strong>Cannes</strong> and <strong>London</strong>,
-        and now based in Los Angeles — where I'm pursuing an undergraduate degree at USC.
-      </p>
-      <p>
-        I am an actor at heart, a creative thinker, entrepreneur, and innovator. My work sits at the intersection
-        of performance, production, and philosophy — driven by a belief that the most powerful stories are those
-        brave enough to explore the unpredictable, multifaceted nature of being human.
-      </p>
-      <p>
-        From directing theatre productions in London to producing short films at USC's School of Cinematic Arts,
-        to writing and photographing in my own time — I move fluidly across disciplines because I believe the
-        best work emerges from artists who refuse to be contained by a single form.
-      </p>
-      <p>
-        I'm currently seeking deeper exposure on the <strong>business and production side of film</strong>,
-        connecting artists across industries and developing projects that demand to be told.
-      </p>
-    </div>
-    <div>
-      <div class="about-sidebar-section">
-        <p class="about-sidebar-label">Education</p>
-        <ul class="cred-list">
-          <li>
-            <span class="cred-year">Now</span>
-            <div class="cred-text">
-              <strong>University of Southern California</strong>
-              <span>B.A. in Global Studies — Minors in Business &amp; Theatre — Los Angeles, CA</span>
-            </div>
-          </li>
-          <li>
-            <span class="cred-year">2015–2022</span>
-            <div class="cred-text">
-              <strong>Alleyn's School</strong>
-              <span>London, UK</span>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <div class="about-sidebar-section">
-        <p class="about-sidebar-label">Disciplines</p>
-        <ul class="cred-list">
-          <li><span class="cred-year">●</span><div class="cred-text"><strong>Acting</strong><span>Stage &amp; screen performance</span></div></li>
-          <li><span class="cred-year">●</span><div class="cred-text"><strong>Producing</strong><span>Short film &amp; theatre production</span></div></li>
-          <li><span class="cred-year">●</span><div class="cred-text"><strong>Writing</strong><span>Essays, philosophy &amp; narrative</span></div></li>
-          <li><span class="cred-year">●</span><div class="cred-text"><strong>Photography</strong><span>Personal &amp; editorial</span></div></li>
-          <li><span class="cred-year">●</span><div class="cred-text"><strong>Entrepreneurship</strong><span>Ventures &amp; creative direction</span></div></li>
-        </ul>
-      </div>
-      <div class="about-sidebar-section">
-        <p class="about-sidebar-label">Resume</p>
-        <a class="resume-btn" href="resume/rebecca-llopis-resume.pdf" target="_blank">↓ &nbsp; Download Resume</a>
-      </div>
-    </div>
+<section id="about" class="about-simple">
+  <div class="about-simple-inner">
+    <p>
+      Born in <strong>Geneva</strong>, raised between <strong>Cannes</strong> and <strong>London</strong>,
+      and now based in Los Angeles — where I'm pursuing an undergraduate degree at USC.
+    </p>
+    <p>
+      I am an actor at heart, a creative thinker, entrepreneur, and innovator. My work sits at the intersection
+      of performance, production, and philosophy — driven by a belief that the most powerful stories are those
+      brave enough to explore the unpredictable, multifaceted nature of being human.
+    </p>
+    <p>
+      From directing theatre productions in London to producing short films at USC's School of Cinematic Arts,
+      to writing and photographing in my own time — I move fluidly across disciplines because I believe the
+      best work emerges from artists who refuse to be contained by a single form.
+    </p>
+    <p>
+      I'm currently seeking deeper exposure on the <strong>business and production side of film</strong>,
+      connecting artists across industries and developing projects that demand to be told.
+    </p>
+    <a class="resume-btn" style="margin-top:40px; display:inline-block;" href="resume/rebecca-llopis-resume.pdf" target="_blank">↓ &nbsp; Download Resume</a>
   </div>
 </section>
 
