@@ -614,8 +614,10 @@
 
     /* ── WORK SECTION ──────────────────────────────────── */
     #work {
-      background: var(--ivory);
+      background: transparent;
       padding: 100px 48px;
+      position: relative;
+      z-index: 2;
     }
     .section-eyebrow {
       font-size: 10px;
@@ -1568,7 +1570,8 @@
 <!-- ═══════════════════════════════════════ WORK ═══════════════════════════════════════ -->
 </div><!-- /home-sections -->
 
-<div id="page-work" class="spa-page" style="display:none;">
+<div id="page-work" class="spa-page" style="display:none; position:relative; overflow:hidden; background:#f0f4f2;">
+<canvas id="work-aurora-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 0.4s;"></canvas>
 <section id="work">
   <p class="section-eyebrow">Selected Work</p>
   <h2 class="section-title">Projects</h2>
@@ -2416,6 +2419,109 @@ window.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <script>
+/* ── Aurora gradient canvas for Work page ── */
+(function(){
+  const canvas = document.getElementById('work-aurora-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, scrollY = 0, animId = null, running = false;
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  /* Soft blob definitions — position in [0,1] UV, color, radius */
+  const blobs = [
+    { ux:0.15, uy:0.20, r:0.55, color:[120,200,185] },  /* teal */
+    { ux:0.80, uy:0.10, r:0.50, color:[80, 160,210] },  /* blue */
+    { ux:0.50, uy:0.60, r:0.60, color:[160,220,200] },  /* mint */
+    { ux:0.90, uy:0.75, r:0.48, color:[50, 130,180] },  /* deep blue */
+    { ux:0.25, uy:0.85, r:0.52, color:[100,190,170] },  /* seafoam */
+    { ux:0.65, uy:0.40, r:0.44, color:[180,235,220] },  /* pale mint */
+  ];
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+
+    /* Ivory-white base */
+    ctx.fillStyle = '#edf4f1';
+    ctx.fillRect(0, 0, W, H);
+
+    /* Scroll offset as a phase — slow parallax drift */
+    const scrollPhase = scrollY * 0.0008;
+
+    blobs.forEach((b, i) => {
+      /* Each blob drifts slowly on its own Lissajous path */
+      const phase = t * 0.18 + i * 1.3 + scrollPhase * (0.5 + i * 0.15);
+      const sx = Math.sin(phase * 0.7 + i)       * 0.12;
+      const sy = Math.cos(phase * 0.5 + i * 0.8) * 0.14 + scrollPhase * 0.06 * (i % 2 === 0 ? 1 : -1);
+
+      const cx = (b.ux + sx) * W;
+      const cy = (b.uy + sy) * H;
+      const r  = b.r * Math.max(W, H);
+
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      const [red, grn, blu] = b.color;
+      g.addColorStop(0,   `rgba(${red},${grn},${blu},0.38)`);
+      g.addColorStop(0.5, `rgba(${red},${grn},${blu},0.14)`);
+      g.addColorStop(1,   `rgba(${red},${grn},${blu},0)`);
+
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    });
+
+    /* Subtle grain overlay — adds the translucent frosted feel */
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  let t = 0;
+  function loop() {
+    if (!running) return;
+    t += 0.016;
+    draw(t);
+    animId = requestAnimationFrame(loop);
+  }
+
+  function start() {
+    running = true;
+    canvas.style.opacity = '1';
+    if (!animId) loop();
+  }
+
+  function stop() {
+    running = false;
+    canvas.style.opacity = '0';
+    if (animId) { cancelAnimationFrame(animId); animId = null; }
+  }
+
+  /* Track scroll inside the work page container */
+  function onScroll() {
+    const pg = document.getElementById('page-work');
+    if (pg) scrollY = pg.scrollTop || window.scrollY;
+  }
+
+  window.addEventListener('resize', resize);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  document.addEventListener('scroll', onScroll, { passive: true });
+
+  /* Hook into showPage so we start/stop with the page */
+  window.addEventListener('load', () => {
+    resize();
+    /* Patch showPage to start/stop aurora */
+    const origShow = window.showPage;
+    window.showPage = function(name) {
+      if (origShow) origShow(name);
+      if (name === 'work') { setTimeout(start, 50); }
+      else stop();
+    };
+    /* Start immediately if work page is already visible */
+    const pg = document.getElementById('page-work');
+    if (pg && pg.style.display !== 'none') start();
+  });
+})();
+
 /* ── Ripple canvas for About page ── */
 (function(){
   const canvas = document.getElementById('ripple-canvas');
