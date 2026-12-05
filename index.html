@@ -205,24 +205,6 @@
       pointer-events: none;
     }
 
-    /* Portrait silhouette on entrance */
-    .entrance-portrait {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      height: 92%;
-      width: auto;
-      object-fit: contain;
-      object-position: bottom center;
-      pointer-events: none;
-      z-index: 1;
-      mix-blend-mode: luminosity;
-      opacity: 0.55;
-      mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.75) 50%, rgba(0,0,0,0) 100%);
-      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.75) 50%, rgba(0,0,0,0) 100%);
-    }
-
     /* Entrance text — bottom-left aligned */
     .entrance-content {
       position: relative;
@@ -1380,8 +1362,6 @@
        alt="Claude Monet, Reflets verts (Green Reflections), 1914–1926, Musée de l'Orangerie" />
   <!-- Dark gradient overlay for readability -->
   <div class="entrance-overlay"></div>
-  <!-- Portrait silhouette -->
-  <img class="entrance-portrait" src="images/misc/portrait-silhouette.webp" alt="" />
   <!-- Text -->
   <div class="entrance-content">
     <h1 class="entrance-name">Rebecca</h1>
