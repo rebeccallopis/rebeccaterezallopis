@@ -1029,7 +1029,8 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 80px;
-      max-width: 900px;
+      max-width: 1000px;
+      align-items: center;
     }
 
     /* Header photo */
@@ -1816,23 +1817,10 @@
         rebecca-llopis
       </a>
     </div>
-    <div>
-      <form class="contact-form" onsubmit="submitForm(event)">
-        <div class="form-group">
-          <label class="form-label" for="cf-name">Name</label>
-          <input class="form-input" type="text" id="cf-name" name="name" placeholder="Jane Smith" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="cf-email">Email</label>
-          <input class="form-input" type="email" id="cf-email" name="email" placeholder="jane@example.com" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="cf-message">Message</label>
-          <textarea class="form-textarea" id="cf-message" name="message" placeholder="Tell me about your project…" required></textarea>
-        </div>
-        <button class="form-submit" type="submit">Send &nbsp;→</button>
-        <p class="form-success" id="form-success">Thank you — I'll be in touch soon.</p>
-      </form>
+    <div style="display:flex; align-items:flex-end; justify-content:flex-end;">
+      <img src="images/misc/contact-portrait.webp" alt="Rebecca Llopis"
+           style="width:100%; max-width:420px; height:580px; object-fit:cover; object-position:center top;
+                  border-radius:4px; opacity:0.92;" />
     </div>
   </div>
 </section>
