@@ -1434,33 +1434,6 @@
     <div class="pano-indicator" id="room1-dots"></div>
   </div>
 
-  <!-- Two-room map -->
-  <div class="room-map-wrap">
-    <div class="room-map-oval active" id="map-room1" onclick="showRoom(1)" tabindex="0"
-         role="button" aria-label="Go to Room 1" onkeydown="if(event.key==='Enter')showRoom(1)">
-      <svg width="80" height="40" viewBox="0 0 80 40">
-        <ellipse class="oval-room" cx="40" cy="20" rx="36" ry="17"/>
-        <circle class="oval-cursor" id="room1-cursor" cx="20" cy="20" r="3"/>
-      </svg>
-      <span class="room-map-label">Salle I</span>
-    </div>
-    <div class="passage-line"></div>
-    <div class="room-map-oval" id="map-room2" onclick="showRoom(2)" tabindex="0"
-         role="button" aria-label="Go to Room 2" onkeydown="if(event.key==='Enter')showRoom(2)">
-      <svg width="80" height="40" viewBox="0 0 80 40">
-        <ellipse class="oval-room" cx="40" cy="20" rx="36" ry="17"/>
-        <circle class="oval-cursor" id="room2-cursor" cx="20" cy="20" r="3"/>
-      </svg>
-      <span class="room-map-label">Salle II</span>
-    </div>
-  </div>
-
-  <!-- Passage -->
-  <div class="passage-divider">
-    <div class="passage-rule"></div>
-    <button class="passage-link" onclick="showRoom(2)">Passage to Salle II →</button>
-    <div class="passage-rule"></div>
-  </div>
 
   <!-- ─── ROOM 2 ─── -->
   <div class="room-header">
