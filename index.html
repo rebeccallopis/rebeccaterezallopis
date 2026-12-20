@@ -82,6 +82,10 @@
     nav.on-entrance .nav-logo,
     nav.on-dark .nav-logo { color: var(--ivory); }
     nav.on-light .nav-logo { color: var(--charcoal); }
+    .nav-logo img { height: 38px; width: auto; display: block; }
+    .nav-logo .logo-b { display: none; }
+    nav.on-light .nav-logo .logo-w { display: none; }
+    nav.on-light .nav-logo .logo-b { display: block; }
 
     .nav-links {
       display: flex;
@@ -1334,7 +1338,7 @@
 
 <!-- ═══════════════════════════════════════ NAV ═══════════════════════════════════════ -->
 <nav id="main-nav" class="on-entrance">
-  <a class="nav-logo" href="#entrance" onclick="showPage('home'); return false;">Rebecca Llopis</a>
+  <a class="nav-logo" href="#entrance" aria-label="Rebecca Llopis" onclick="showPage('home'); return false;"><img class="logo-w" src="images/rll-logo-white.png" alt="RLL"><img class="logo-b" src="images/rll-logo-black.png" alt="RLL"></a>
   <ul class="nav-links">
     <li><a href="#about"   onclick="showPage('about');   return false;" data-page="about">About</a></li>
     <li><a href="#work"    onclick="showPage('work');    return false;" data-page="work">Work</a></li>
